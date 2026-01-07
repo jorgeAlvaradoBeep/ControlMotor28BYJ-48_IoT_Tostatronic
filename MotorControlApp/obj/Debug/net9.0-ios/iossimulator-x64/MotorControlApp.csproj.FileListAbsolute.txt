@@ -1,0 +1,16 @@
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\MotorControlApp.csproj.AssemblyReference.cache
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\actool\_PartialAppManifest.items
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\actool\_BundleResourceWithLogicalName.items
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\actool\_ProcessedImageAssetsPath.items
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\ibtool\_ProcessedInterfaceDefinitionsPath.items
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\copySceneKitAssets\_ProcessedSceneKitAssetsPath.items
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\collada\_ProcessedColladaAssetsPath.items
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\atlas\_ProcessedTextureAtlasesPath.items
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\coremlc\_PartialAppManifest.items
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\coremlc\_BundleResourceWithLogicalName.items
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\_ProcessedBundleResourcesPath.items
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\_ProcessedContentPath.items
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\MotorControlApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\MotorControlApp.AssemblyInfoInputs.cache
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\MotorControlApp.AssemblyInfo.cs
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net9.0-ios\iossimulator-x64\MotorControlApp.csproj.CoreCompileInputs.cache

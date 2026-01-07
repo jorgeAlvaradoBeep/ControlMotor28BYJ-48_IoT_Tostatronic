@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MotorControlApp.ViewModels"
+             x:Class="MotorControlApp.MainPage"
+             x:DataType="viewmodels:MainViewModel"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Header -->
+            <Label Text="Control Motor 28BYJ-48"
+                   TextColor="#212121"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Control via Bluetooth ESP32"
+                   TextColor="#757575"
+                   FontSize="16"
+                   HorizontalOptions="Center" />
+
+            <!-- Bluetooth Connection Section -->
+            <Frame BackgroundColor="#FFFFFF" BorderColor="#E0E0E0" CornerRadius="12" Padding="16" HasShadow="False">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Conexion Bluetooth"
+                           TextColor="#2196F3"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <!-- Connection Status -->
+                    <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                        <BoxView WidthRequest="12"
+                                 HeightRequest="12"
+                                 CornerRadius="6"
+                                 Color="{Binding IsConnected, Converter={StaticResource BoolToColorConverter}}" />
+                        <Label Text="{Binding ConnectionStatus}"
+                               VerticalOptions="Center" />
+                        <Label Text="{Binding ConnectedDeviceName}"
+                               TextColor="#2196F3"
+                               FontAttributes="Bold"
+                               IsVisible="{Binding IsConnected}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <!-- Scan Button -->
+                    <Button Text="{Binding IsScanning, Converter={StaticResource BoolToScanTextConverter}}"
+                            Command="{Binding ScanForDevicesCommand}"
+                            IsEnabled="{Binding CanScan}"
+                            BackgroundColor="#2196F3"
+                            TextColor="#FFFFFF" />
+
+                    <!-- Device List -->
+                    <Label Text="Dispositivos encontrados:"
+                           IsVisible="{Binding DiscoveredDevices.Count, Converter={StaticResource IntToBoolConverter}}" />
+
+                    <CollectionView ItemsSource="{Binding DiscoveredDevices}"
+                                    SelectionMode="Single"
+                                    SelectedItem="{Binding SelectedDevice}"
+                                    HeightRequest="150"
+                                    IsVisible="{Binding DiscoveredDevices.Count, Converter={StaticResource IntToBoolConverter}}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="{x:Null}">
+                                <Border Padding="12"
+                                        Margin="0,4"
+                                        BackgroundColor="#F5F5F5"
+                                        Stroke="#E0E0E0"
+                                        StrokeShape="RoundRectangle 8">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Name}"
+                                               FontAttributes="Bold"
+                                               FontSize="16"
+                                               TextColor="#212121" />
+                                        <Label Text="{Binding Id}"
+                                               FontSize="12"
+                                               TextColor="#757575" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <!-- Connect/Disconnect Buttons -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button Grid.Column="0"
+                                Text="Conectar"
+                                Command="{Binding ConnectToDeviceCommand}"
+                                IsEnabled="{Binding CanConnect}"
+                                IsVisible="{Binding IsConnected, Converter={StaticResource InverseBoolConverter}}"
+                                BackgroundColor="#2196F3"
+                                TextColor="#FFFFFF" />
+
+                        <Button Grid.Column="0"
+                                Text="Desconectar"
+                                BackgroundColor="#F44336"
+                                TextColor="#FFFFFF"
+                                Command="{Binding DisconnectCommand}"
+                                IsVisible="{Binding IsConnected}" />
+
+                        <ActivityIndicator Grid.Column="1"
+                                           IsRunning="{Binding IsConnecting}"
+                                           IsVisible="{Binding IsConnecting}"
+                                           HorizontalOptions="Start"
+                                           VerticalOptions="Center"
+                                           Color="#2196F3" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Motor Control Section -->
+            <Frame IsVisible="{Binding IsConnected}" BackgroundColor="#FFFFFF" BorderColor="#E0E0E0" CornerRadius="12" Padding="16" HasShadow="False">
+                <VerticalStackLayout Spacing="16">
+
+                    <Label Text="Control del Motor"
+                           TextColor="#2196F3"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <!-- Current Position Display -->
+                    <Frame BackgroundColor="#BBDEFB" Padding="20" BorderColor="#BBDEFB" HasShadow="False">
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="Posicion Actual"
+                                   HorizontalOptions="Center"
+                                   TextColor="#1976D2" />
+                            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                                <Label Text="{Binding CurrentPosition}"
+                                       FontSize="48"
+                                       FontAttributes="Bold"
+                                       TextColor="#1976D2"
+                                       HorizontalOptions="Center" />
+                                <Label Text="grados"
+                                       FontSize="16"
+                                       TextColor="#1976D2"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <ActivityIndicator IsRunning="{Binding IsMotorMoving}"
+                                               IsVisible="{Binding IsMotorMoving}"
+                                               HeightRequest="20"
+                                               Color="#1976D2" />
+                            <Label Text="En movimiento..."
+                                   IsVisible="{Binding IsMotorMoving}"
+                                   HorizontalOptions="Center"
+                                   TextColor="#1976D2"
+                                   FontSize="12" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Target Degrees Input -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Grados a girar:" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <Entry Grid.Column="0"
+                                   Text="{Binding TargetDegrees}"
+                                   Keyboard="Numeric"
+                                   Placeholder="Ej: 90, -45, 360"
+                                   BackgroundColor="#FFFFFF" />
+                            <Label Grid.Column="1"
+                                   Text="grados"
+                                   FontSize="16"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                        <Label Text="Positivo = horario, Negativo = antihorario"
+                               FontSize="12"
+                               TextColor="#757575" />
+                    </VerticalStackLayout>
+
+                    <!-- Control Buttons -->
+                    <Button Text="Girar Motor"
+                            Command="{Binding SendMoveCommandCommand}"
+                            IsEnabled="{Binding CanSendCommand}"
+                            BackgroundColor="#2196F3"
+                            TextColor="#FFFFFF" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button Grid.Column="0"
+                                Text="Detener"
+                                BackgroundColor="#FFC107"
+                                TextColor="#000000"
+                                Command="{Binding StopMotorCommand}" />
+
+                        <Button Grid.Column="1"
+                                Text="Establecer Home"
+                                BackgroundColor="#FFFFFF"
+                                TextColor="#2196F3"
+                                BorderColor="#2196F3"
+                                BorderWidth="2"
+                                Command="{Binding SetHomePositionCommand}" />
+                    </Grid>
+
+                    <Button Text="Actualizar Posicion"
+                            BackgroundColor="#FFFFFF"
+                            TextColor="#2196F3"
+                            BorderColor="#2196F3"
+                            BorderWidth="2"
+                            Command="{Binding RequestPositionCommand}" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Status Message -->
+            <Frame BackgroundColor="#EEEEEE" Padding="12" BorderColor="#E0E0E0" HasShadow="False">
+                <Label Text="{Binding StatusMessage}"
+                       HorizontalOptions="Center"
+                       TextColor="#757575" />
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

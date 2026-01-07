@@ -1,0 +1,220 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MotorControlApp</name>
+    </assembly>
+    <members>
+        <member name="T:MotorControlApp.ViewModels.MainViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.IsScanning">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._isScanning"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.IsConnecting">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._isConnecting"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.IsConnected">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._isConnected"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.ConnectionStatus">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._connectionStatus"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.ConnectedDeviceName">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._connectedDeviceName"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.SelectedDevice">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._selectedDevice"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.TargetDegrees">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._targetDegrees"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.CurrentPosition">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._currentPosition"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.IsMotorMoving">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._isMotorMoving"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.StatusMessage">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._statusMessage"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.CanSendCommand">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._canSendCommand"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.CanConnect">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._canConnect"/>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.CanScan">
+            <inheritdoc cref="F:MotorControlApp.ViewModels.MainViewModel._canScan"/>
+        </member>
+        <member name="M:MotorControlApp.ViewModels.MainViewModel.OnIsScanningChanged(System.Boolean)">
+            <summary>Executes the logic for when <see cref="P:MotorControlApp.ViewModels.MainViewModel.IsScanning"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:MotorControlApp.ViewModels.MainViewModel.IsScanning"/> is changed.</remarks>
+        </member>
+        <member name="M:MotorControlApp.ViewModels.MainViewModel.OnIsConnectingChanged(System.Boolean)">
+            <summary>Executes the logic for when <see cref="P:MotorControlApp.ViewModels.MainViewModel.IsConnecting"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:MotorControlApp.ViewModels.MainViewModel.IsConnecting"/> is changed.</remarks>
+        </member>
+        <member name="M:MotorControlApp.ViewModels.MainViewModel.OnIsConnectedChanged(System.Boolean)">
+            <summary>Executes the logic for when <see cref="P:MotorControlApp.ViewModels.MainViewModel.IsConnected"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:MotorControlApp.ViewModels.MainViewModel.IsConnected"/> is changed.</remarks>
+        </member>
+        <member name="M:MotorControlApp.ViewModels.MainViewModel.OnSelectedDeviceChanged(Plugin.BLE.Abstractions.Contracts.IDevice)">
+            <summary>Executes the logic for when <see cref="P:MotorControlApp.ViewModels.MainViewModel.SelectedDevice"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:MotorControlApp.ViewModels.MainViewModel.SelectedDevice"/> is changed.</remarks>
+        </member>
+        <member name="M:MotorControlApp.ViewModels.MainViewModel.OnIsMotorMovingChanged(System.Boolean)">
+            <summary>Executes the logic for when <see cref="P:MotorControlApp.ViewModels.MainViewModel.IsMotorMoving"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:MotorControlApp.ViewModels.MainViewModel.IsMotorMoving"/> is changed.</remarks>
+        </member>
+        <member name="F:MotorControlApp.ViewModels.MainViewModel.scanForDevicesCommand">
+            <summary>The backing field for <see cref="P:MotorControlApp.ViewModels.MainViewModel.ScanForDevicesCommand"/>.</summary>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.ScanForDevicesCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:MotorControlApp.ViewModels.MainViewModel.ScanForDevicesAsync"/>.</summary>
+        </member>
+        <member name="F:MotorControlApp.ViewModels.MainViewModel.connectToDeviceCommand">
+            <summary>The backing field for <see cref="P:MotorControlApp.ViewModels.MainViewModel.ConnectToDeviceCommand"/>.</summary>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.ConnectToDeviceCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:MotorControlApp.ViewModels.MainViewModel.ConnectToDeviceAsync"/>.</summary>
+        </member>
+        <member name="F:MotorControlApp.ViewModels.MainViewModel.disconnectCommand">
+            <summary>The backing field for <see cref="P:MotorControlApp.ViewModels.MainViewModel.DisconnectCommand"/>.</summary>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.DisconnectCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:MotorControlApp.ViewModels.MainViewModel.DisconnectAsync"/>.</summary>
+        </member>
+        <member name="F:MotorControlApp.ViewModels.MainViewModel.sendMoveCommandCommand">
+            <summary>The backing field for <see cref="P:MotorControlApp.ViewModels.MainViewModel.SendMoveCommandCommand"/>.</summary>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.SendMoveCommandCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:MotorControlApp.ViewModels.MainViewModel.SendMoveCommandAsync"/>.</summary>
+        </member>
+        <member name="F:MotorControlApp.ViewModels.MainViewModel.stopMotorCommand">
+            <summary>The backing field for <see cref="P:MotorControlApp.ViewModels.MainViewModel.StopMotorCommand"/>.</summary>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.StopMotorCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:MotorControlApp.ViewModels.MainViewModel.StopMotorAsync"/>.</summary>
+        </member>
+        <member name="F:MotorControlApp.ViewModels.MainViewModel.setHomePositionCommand">
+            <summary>The backing field for <see cref="P:MotorControlApp.ViewModels.MainViewModel.SetHomePositionCommand"/>.</summary>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.SetHomePositionCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:MotorControlApp.ViewModels.MainViewModel.SetHomePositionAsync"/>.</summary>
+        </member>
+        <member name="F:MotorControlApp.ViewModels.MainViewModel.requestPositionCommand">
+            <summary>The backing field for <see cref="P:MotorControlApp.ViewModels.MainViewModel.RequestPositionCommand"/>.</summary>
+        </member>
+        <member name="P:MotorControlApp.ViewModels.MainViewModel.RequestPositionCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:MotorControlApp.ViewModels.MainViewModel.RequestPositionAsync"/>.</summary>
+        </member>
+        <member name="T:MotorControlApp.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsScanning">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsScanning" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsConnecting">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsConnecting" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsConnected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsConnected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConnectionStatus">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConnectionStatus" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConnectedDeviceName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConnectedDeviceName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedDevice">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedDevice" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TargetDegrees">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TargetDegrees" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CurrentPosition">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CurrentPosition" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsMotorMoving">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsMotorMoving" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.StatusMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "StatusMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CanSendCommand">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CanSendCommand" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CanConnect">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CanConnect" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CanScan">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CanScan" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsScanning">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsScanning" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsConnecting">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsConnecting" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsConnected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsConnected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConnectionStatus">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConnectionStatus" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConnectedDeviceName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConnectedDeviceName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedDevice">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedDevice" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TargetDegrees">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TargetDegrees" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CurrentPosition">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CurrentPosition" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsMotorMoving">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsMotorMoving" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.StatusMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "StatusMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CanSendCommand">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CanSendCommand" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CanConnect">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CanConnect" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CanScan">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CanScan" generated properties.</summary>
+        </member>
+    </members>
+</doc>

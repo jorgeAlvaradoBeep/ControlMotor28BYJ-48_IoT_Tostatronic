@@ -1,0 +1,5 @@
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net8.0-android\MotorControlApp.csproj.AssemblyReference.cache
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net8.0-android\MotorControlApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net8.0-android\MotorControlApp.AssemblyInfoInputs.cache
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net8.0-android\MotorControlApp.AssemblyInfo.cs
+C:\Users\jorge\OneDrive\Documents\GitHub\ControlMotor28BYJ-48_IoT_Tostatronic\MotorControlApp\obj\Debug\net8.0-android\MotorControlApp.csproj.CoreCompileInputs.cache
