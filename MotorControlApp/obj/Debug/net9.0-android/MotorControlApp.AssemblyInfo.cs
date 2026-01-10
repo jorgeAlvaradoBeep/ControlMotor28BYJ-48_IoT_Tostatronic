@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MotorControlApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+4d4a8bfa1d710e03cbf654ad17d3ea0ca95346e3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+bdec4e6e3847df536a604cee95cd358170fd5d08")]
 [assembly: System.Reflection.AssemblyProductAttribute("MotorControlApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MotorControlApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

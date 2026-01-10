@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial: Control de Motor 28BYJ-48 con .NET MAUI y ESP32</title>
+    <style>
+        :root {
+            --primary: #2196F3;
+            --primary-dark: #1976D2;
+            --primary-light: #BBDEFB;
+            --accent: #FF6B6B;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --error: #F44336;
+            --bg: #fafafa;
+            --text: #333;
+            --text-light: #666;
+            --code-bg: #1e1e1e;
+            --code-text: #d4d4d4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        /* Header estilo blog */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+            letter-spacing: -1px;
+        }
+
+        header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .meta-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Contenedor principal estilo blog */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Tabla de contenidos */
+        .toc {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--primary);
+        }
+
+        .toc h2 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .toc ol {
+            margin-left: 25px;
+        }
+
+        .toc li {
+            margin: 12px 0;
+        }
+
+        .toc a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: var(--primary);
+        }
+
+        /* Secciones del tutorial */
+        .tutorial-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 15px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .tutorial-section h2 {
+            color: var(--text);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 15px;
+        }
+
+        .tutorial-section h3 {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            margin: 35px 0 20px 0;
+            font-weight: 600;
+        }
+
+        .tutorial-section h4 {
+            color: var(--text);
+            font-size: 1.15rem;
+            margin: 25px 0 15px 0;
+        }
+
+        p {
+            margin: 20px 0;
+            text-align: justify;
+        }
+
+        /* Placeholder para fotos */
+        .photo-placeholder {
+            background: linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 100%);
+            border: 3px dashed #ccc;
+            border-radius: 12px;
+            padding: 40px 30px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .photo-placeholder::before {
+            content: '📷';
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .photo-placeholder .photo-title {
+            font-weight: bold;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .photo-placeholder .photo-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .photo-placeholder.large {
+            padding: 60px 30px;
+        }
+
+        .photo-placeholder.large::before {
+            font-size: 4rem;
+        }
+        .img-responsive{
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Listas */
+        ul, ol {
+            margin: 20px 0 20px 30px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        /* Codigo */
+        .code-container {
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .code-header {
+            background: #2d2d2d;
+            color: #fff;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 25px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #e8e8e8;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+        }
+
+        /* Cajas de informacion */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid var(--primary);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border-left: 4px solid var(--warning);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 4px solid var(--success);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .danger-box {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-left: 4px solid var(--error);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-left: 4px solid #9c27b0;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Diagrama de conexion */
+        .connection-diagram {
+            background: #fafafa;
+            border: 2px solid var(--primary-light);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+            font-family: 'Consolas', monospace;
+            overflow-x: auto;
+        }
+
+        .connection-diagram pre {
+            background: transparent;
+            color: var(--text);
+            padding: 0;
+            font-size: 0.85rem;
+        }
+
+        /* Materiales lista con iconos */
+        .materials-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .materials-list li {
+            padding: 12px 0;
+            padding-left: 40px;
+            position: relative;
+            border-bottom: 1px solid #eee;
+        }
+
+        .materials-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Pasos numerados destacados */
+        .step-highlight {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #e3f2fd 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .step-highlight h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-light);
+            background: white;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .tutorial-section {
+                padding: 25px;
+            }
+
+            .tutorial-section h2 {
+                font-size: 1.4rem;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .step-number {
+                margin-bottom: 10px;
+            }
+
+            .meta-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* Animaciones suaves */
+        .tutorial-section {
+            transition: transform 0.3s ease;
+        }
+
+        .tutorial-section:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Control de Motor Paso a Paso con ESP32 y .NET MAUI</h1>
+            <p class="subtitle">Aprende a construir una aplicacion movil que controla un motor 28BYJ-48 via Bluetooth</p>
+            <div class="meta-info">
+                <span>📅 Autor: Tostatronic</span>
+                <span>⏱️ Tiempo estimado: 2-3 horas</span>
+                <span>📊 Nivel: Intermedio</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Introduccion del blog -->
+        <div class="tutorial-section" style="border-top: 4px solid var(--accent);">
+            <h2>Bienvenido a este Tutorial</h2>
+
+            <p>
+                ¿Alguna vez has querido controlar un motor desde tu telefono? En este tutorial completo, te guiare
+                paso a paso para crear un sistema que te permita controlar un <strong>motor paso a paso 28BYJ-48</strong>
+                desde una aplicacion movil. Usaremos un <strong>ESP32</strong> como cerebro del sistema y desarrollaremos
+                una app con <strong>.NET MAUI</strong> que funciona tanto en Android como en iOS.
+            </p>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor.webp" class="img-responsive">
+            </div>
+
+            <p>
+                Al finalizar este tutorial, tendras un sistema funcional donde podras:
+            </p>
+            <ul>
+                <li>Girar el motor en cualquier direccion (horario y antihorario)</li>
+                <li>Especificar exactamente cuantos grados quieres que gire</li>
+                <li>Ver la posicion actual del motor en tiempo real</li>
+                <li>Detener el motor en cualquier momento</li>
+                <li>Establecer una posicion "home" de referencia</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>💡 ¿Para quien es este tutorial?</strong><br>
+                Este tutorial esta dirigido a makers, estudiantes y desarrolladores que tengan conocimientos
+                basicos de programacion y electronica. No necesitas ser experto, pero si es util tener
+                familiaridad con Arduino y C#.
+            </div>
+        </div>
+
+        <!-- Tabla de Contenidos -->
+        <nav class="toc">
+            <h2>📚 Tabla de Contenidos</h2>
+            <ol>
+                <li><a href="#paso1">Materiales y Herramientas Necesarias</a></li>
+                <li><a href="#paso2">Conociendo los Componentes</a></li>
+                <li><a href="#paso3">Armando el Circuito</a></li>
+                <li><a href="#paso4">Configurando el Entorno de Desarrollo</a></li>
+                <li><a href="#paso5">Programando el ESP32</a></li>
+                <li><a href="#paso6">Creando el Proyecto .NET MAUI</a></li>
+                <li><a href="#paso7">Desarrollando la Aplicacion Movil</a></li>
+                <li><a href="#paso8">Probando el Sistema Completo</a></li>
+                <li><a href="#paso9">Solucion de Problemas Comunes</a></li>
+                <li><a href="#recursos">Recursos y Codigo Completo</a></li>
+            </ol>
+        </nav>
+
+        <!-- PASO 1: Materiales -->
+        <section id="paso1" class="tutorial-section">
+            <h2><span class="step-number">1</span>Materiales y Herramientas</h2>
+
+            <p>
+                Antes de comenzar, asegurate de tener todos los materiales necesarios. He dividido la lista
+                en componentes de hardware y software para que puedas verificar facilmente que no te falta nada.
+            </p>
+
+            <h3>🔧 Hardware Necesario</h3>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_1.webp" class="img-responsive">
+            </div>
+
+            <ul class="materials-list">
+                <li><strong>ESP32 DevKit V1</strong> - El microcontrolador principal con Bluetooth integrado</li>
+                <li><strong>Motor paso a paso 28BYJ-48</strong> - Motor unipolar de 5V</li>
+                <li><strong>Modulo driver ULN2003</strong> - Generalmente viene incluido con el motor</li>
+                <li><strong>Fuente de alimentacion 5V (1A minimo)</strong> - Para alimentar el motor</li>
+                <li><strong>Cables dupont</strong> - Hembra-hembra (6 unidades minimo)</li>
+                <li><strong>Cable USB</strong> - Para programar el ESP32</li>
+                <li><strong>Protoboard</strong> - Opcional, facilita las conexiones</li>
+            </ul>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_2.webp" class="img-responsive">
+            </div>
+
+            <h3>💻 Software Necesario</h3>
+            <ul class="materials-list">
+                <li><strong>Visual Studio 2022</strong> (version 17.8 o superior)</li>
+                <li><strong>.NET 9 SDK</strong></li>
+                <li><strong>Arduino IDE 2.0+</strong> o PlatformIO</li>
+                <li><strong>Telefono Android 5.0+</strong> o <strong>iOS 15.0+</strong></li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>⚠️ Importante sobre el telefono:</strong><br>
+                Tu telefono debe tener Bluetooth Low Energy (BLE). La mayoria de telefonos modernos
+                lo tienen, pero si tu telefono es muy antiguo, podria no ser compatible.
+            </div>
+        </section>
+
+        <!-- PASO 2: Conociendo los Componentes -->
+        <section id="paso2" class="tutorial-section">
+            <h2><span class="step-number">2</span>Conociendo los Componentes</h2>
+
+            <p>
+                Antes de conectar todo, es importante entender que hace cada componente y como funcionan juntos.
+                Esto te ayudara a solucionar problemas si algo no funciona correctamente.
+            </p>
+
+            <h3>El Motor 28BYJ-48</h3>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_2.webp" class="img-responsive">
+            </div>
+
+            <p>
+                El 28BYJ-48 es un motor paso a paso unipolar muy popular en proyectos de electronica por su bajo
+                costo y facilidad de uso. Aqui sus caracteristicas principales:
+            </p>
+
+            <table>
+                <tr>
+                    <th>Caracteristica</th>
+                    <th>Valor</th>
+                </tr>
+                <tr>
+                    <td>Voltaje de operacion</td>
+                    <td>5V DC</td>
+                </tr>
+                <tr>
+                    <td>Pasos por revolucion (modo full-step)</td>
+                    <td>2048 pasos</td>
+                </tr>
+                <tr>
+                    <td>Angulo por paso</td>
+                    <td>0.176° (5.625° / 32)</td>
+                </tr>
+                <tr>
+                    <td>Relacion de reduccion</td>
+                    <td>1:64</td>
+                </tr>
+                <tr>
+                    <td>Consumo de corriente</td>
+                    <td>~240mA</td>
+                </tr>
+            </table>
+
+            <h3>El Driver ULN2003</h3>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_3.webp" class="img-responsive">
+            </div>
+
+            <p>
+                El ESP32 no puede alimentar directamente las bobinas del motor porque requieren mas corriente
+                de la que los pines GPIO pueden proporcionar. El ULN2003 actua como un "amplificador" que
+                recibe las señales de bajo voltaje del ESP32 y las convierte en señales capaces de activar
+                las bobinas del motor.
+            </p>
+
+            <div class="tip-box">
+                <strong>💡 Tip:</strong> Los LEDs del modulo ULN2003 son muy utiles para depurar.
+                Si ves que se encienden en secuencia cuando el motor deberia girar,
+                significa que el ESP32 esta enviando las señales correctamente.
+            </div>
+
+            <h3>El ESP32</h3>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_4.webp" class="img-responsive">
+            </div>
+
+            <p>
+                El ESP32 es el cerebro del sistema. Es un microcontrolador potente que incluye WiFi y
+                Bluetooth integrados. En este proyecto usaremos su capacidad de Bluetooth Low Energy (BLE)
+                para comunicarse con la aplicacion movil.
+            </p>
+        </section>
+
+        <!-- PASO 3: Armando el Circuito -->
+        <section id="paso3" class="tutorial-section">
+            <h2><span class="step-number">3</span>Armando el Circuito</h2>
+
+            <p>
+                Ahora viene la parte practica. Vamos a conectar todos los componentes siguiendo el diagrama
+                de conexion. Toma tu tiempo y verifica cada conexion antes de encender el sistema.
+            </p>
+
+            <div class="danger-box">
+                <strong>🔴 Antes de conectar:</strong><br>
+                Asegurate de que el ESP32 este desconectado del USB y que la fuente de alimentacion
+                este apagada. Conectar cables con el sistema encendido puede dañar los componentes.
+            </div>
+
+            <h3>Diagrama de Conexion</h3>
+
+            <div class="connection-diagram">
+<pre>
+    ╔═══════════════════════════════════════════════════════════════════════╗
+    ║                         DIAGRAMA DE CONEXION                          ║
+    ╚═══════════════════════════════════════════════════════════════════════╝
+
+    ┌─────────────────┐                    ┌─────────────────┐
+    │     ESP32       │                    │    ULN2003      │
+    │    DevKit V1    │                    │     Driver      │
+    │                 │                    │                 │
+    │              5V ├────────────────────┤ VCC             │
+    │             GND ├────────────────────┤ GND             │
+    │                 │                    │                 │
+    │          GPIO14 ├────────────────────┤ IN1   ○ LED1    │
+    │          GPIO27 ├────────────────────┤ IN2   ○ LED2    │
+    │          GPIO26 ├────────────────────┤ IN3   ○ LED3    │
+    │          GPIO25 ├────────────────────┤ IN4   ○ LED4    │
+    │                 │                    │                 │
+    └─────────────────┘                    │  ┌───────────┐  │
+                                           │  │  MOTOR    │  │
+                                           │  │ CONNECTOR │──┼──────┐
+                                           │  └───────────┘  │      │
+                                           └─────────────────┘      │
+                                                                    │
+                                                           ┌────────┴────────┐
+                                                           │    28BYJ-48     │
+                                                           │  Stepper Motor  │
+                                                           │                 │
+                                                           │   ┌─────────┐   │
+                                                           │   │ Conector│   │
+                                                           │   │ 5 pines │   │
+                                                           │   └─────────┘   │
+                                                           └─────────────────┘
+
+
+    ╔═══════════════════════════════════════════════════════════════════════╗
+    ║                    ALIMENTACION EXTERNA (RECOMENDADO)                 ║
+    ╚═══════════════════════════════════════════════════════════════════════╝
+
+    ┌─────────────────┐         ┌─────────────────┐
+    │   Fuente 5V     │         │    ULN2003      │
+    │    Externa      │         │                 │
+    │                 │         │                 │
+    │             (+) ├─────────┤ 5V-12V (Motor)  │
+    │             (-) ├─────────┤ GND             │
+    │                 │         │                 │
+    └─────────────────┘         └─────────────────┘
+                                        │
+                                        │  ¡IMPORTANTE!
+                                        └──────────────────┐
+                                                           │
+    ┌─────────────────┐                                    │
+    │     ESP32       │                                    │
+    │             GND ├────────────────────────────────────┘
+    │                 │     (Conectar GND comun)
+    └─────────────────┘
+</pre>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_5.webp" class="img-responsive">
+            </div>
+
+            <h3>Tabla de Conexiones Rapida</h3>
+
+            <table>
+                <tr>
+                    <th>ESP32 Pin</th>
+                    <th>ULN2003 Pin</th>
+                    <th>Color Sugerido</th>
+                    <th>Funcion</th>
+                </tr>
+                <tr>
+                    <td>GPIO 14</td>
+                    <td>IN1</td>
+                    <td>🔵 Azul</td>
+                    <td>Bobina 1</td>
+                </tr>
+                <tr>
+                    <td>GPIO 27</td>
+                    <td>IN2</td>
+                    <td>🟣 Morado</td>
+                    <td>Bobina 2</td>
+                </tr>
+                <tr>
+                    <td>GPIO 26</td>
+                    <td>IN3</td>
+                    <td>🟡 Amarillo</td>
+                    <td>Bobina 3</td>
+                </tr>
+                <tr>
+                    <td>GPIO 25</td>
+                    <td>IN4</td>
+                    <td>🟠 Naranja</td>
+                    <td>Bobina 4</td>
+                </tr>
+                <tr>
+                    <td>GND</td>
+                    <td>GND</td>
+                    <td>⚫ Negro</td>
+                    <td>Tierra comun</td>
+                </tr>
+                <tr>
+                    <td>3.3V</td>
+                    <td>VCC</td>
+                    <td>🔴 Rojo</td>
+                    <td>Alimentacion logica</td>
+                </tr>
+            </table>
+
+            <div class="step-highlight">
+                <h4>✅ Verificacion del Circuito</h4>
+                <p>Antes de continuar, verifica:</p>
+                <ol>
+                    <li>Todos los cables estan firmemente conectados</li>
+                    <li>No hay cables sueltos o mal conectados</li>
+                    <li>El conector del motor esta bien insertado en el ULN2003</li>
+                    <li>GND del ESP32 esta conectado al GND del ULN2003</li>
+                </ol>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_6.webp" class="img-responsive">
+            </div>
+        </section>
+
+        <!-- PASO 4: Configurando el Entorno -->
+        <section id="paso4" class="tutorial-section">
+            <h2><span class="step-number">4</span>Configurando el Entorno de Desarrollo</h2>
+
+            <p>
+                Antes de escribir codigo, necesitamos preparar nuestro entorno de desarrollo.
+                Esto incluye instalar el software necesario y configurar las herramientas.
+            </p>
+
+            <h3>4.1 Configurando Arduino IDE para ESP32</h3>
+
+            <div class="step-highlight">
+                <h4>Paso A: Instalar Arduino IDE</h4>
+                <p>
+                    Si aun no tienes Arduino IDE, descargalo desde
+                    <a href="https://www.arduino.cc/en/software" target="_blank">arduino.cc/en/software</a>
+                    e instalalo.
+                </p>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_7.webp" class="img-responsive">
+            </div>
+
+            <div class="step-highlight">
+                <h4>Paso B: Agregar soporte para ESP32</h4>
+                <ol>
+                    <li>Abre Arduino IDE</li>
+                    <li>Ve a <strong>File → Preferences</strong></li>
+                    <li>En "Additional Boards Manager URLs", agrega:<br>
+                        <code>https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json</code>
+                    </li>
+                    <li>Click en OK</li>
+                </ol>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_8.webp" class="img-responsive">
+            </div>
+
+            <div class="step-highlight">
+                <h4>Paso C: Instalar el paquete ESP32</h4>
+                <ol>
+                    <li>Ve a <strong>Tools → Board → Boards Manager</strong></li>
+                    <li>Busca "ESP32"</li>
+                    <li>Instala "ESP32 by Espressif Systems"</li>
+                    <li>Espera a que termine la instalacion</li>
+                </ol>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_9.webp" class="img-responsive">
+            </div>
+
+            <div class="step-highlight">
+                <h4>Paso D: Seleccionar la placa correcta</h4>
+                <ol>
+                    <li>Ve a <strong>Tools → Board → ESP32 Arduino</strong></li>
+                    <li>Selecciona <strong>"ESP32 Dev Module"</strong></li>
+                    <li>En <strong>Tools → Port</strong>, selecciona el puerto COM de tu ESP32</li>
+                </ol>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 ¿Como saber cual es el puerto correcto?</strong><br>
+                Desconecta el ESP32 y observa que puertos aparecen. Luego conectalo
+                y el nuevo puerto que aparezca es el de tu ESP32.
+            </div>
+
+            <h3>4.2 Configurando Visual Studio para .NET MAUI</h3>
+
+            <div class="step-highlight">
+                <h4>Paso A: Instalar Visual Studio 2022</h4>
+                <p>
+                    Descarga Visual Studio 2022 Community (gratuito) desde
+                    <a href="https://visualstudio.microsoft.com/" target="_blank">visualstudio.microsoft.com</a>
+                </p>
+            </div>
+
+            <div class="step-highlight">
+                <h4>Paso B: Seleccionar cargas de trabajo</h4>
+                <p>Durante la instalacion, asegurate de seleccionar:</p>
+                <ul>
+                    <li>✅ <strong>Desarrollo de .NET Multi-platform App UI</strong></li>
+                    <li>✅ <strong>Desarrollo movil con .NET</strong></li>
+                </ul>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_10.webp" class="img-responsive">
+            </div>
+
+            <div class="step-highlight">
+                <h4>Paso C: Verificar .NET 9</h4>
+                <p>
+                    Abre una terminal y ejecuta <code>dotnet --version</code>.
+                    Deberias ver la version 9.x.x instalada.
+                </p>
+            </div>
+        </section>
+
+        <!-- PASO 5: Programando el ESP32 -->
+        <section id="paso5" class="tutorial-section">
+            <h2><span class="step-number">5</span>Programando el ESP32</h2>
+
+            <p>
+                Ahora vamos a cargar el codigo en el ESP32. Este codigo convierte al ESP32 en un
+                servidor Bluetooth que espera comandos de nuestra aplicacion movil y controla el motor
+                en consecuencia.
+            </p>
+
+            <h3>5.1 Entendiendo el Codigo</h3>
+
+            <p>
+                Antes de copiar y pegar, dejame explicarte las partes mas importantes del codigo.
+                Esto te ayudara a modificarlo si lo necesitas para tu proyecto.
+            </p>
+
+            <h4>La Comunicacion Bluetooth BLE</h4>
+            <p>
+                Usamos el estandar <strong>Nordic UART Service (NUS)</strong>, que simula una comunicacion
+                serial sobre Bluetooth. Es como tener un cable USB inalambrico entre tu telefono y el ESP32.
+            </p>
+
+            <table>
+                <tr>
+                    <th>UUID</th>
+                    <th>Tipo</th>
+                    <th>Descripcion</th>
+                </tr>
+                <tr>
+                    <td><code>6E400001-B5A3-F393-...</code></td>
+                    <td>Servicio</td>
+                    <td>Identificador del servicio UART</td>
+                </tr>
+                <tr>
+                    <td><code>6E400002-B5A3-F393-...</code></td>
+                    <td>RX (Escribir)</td>
+                    <td>Para enviar comandos al ESP32</td>
+                </tr>
+                <tr>
+                    <td><code>6E400003-B5A3-F393-...</code></td>
+                    <td>TX (Notificar)</td>
+                    <td>Para recibir respuestas del ESP32</td>
+                </tr>
+            </table>
+
+            <h4>Los Comandos Disponibles</h4>
+            <p>El ESP32 entiende estos comandos:</p>
+
+            <table>
+                <tr>
+                    <th>Comando</th>
+                    <th>Ejemplo</th>
+                    <th>Descripcion</th>
+                </tr>
+                <tr>
+                    <td><code>MOVE:XXX</code></td>
+                    <td><code>MOVE:90.0</code></td>
+                    <td>Gira el motor 90 grados en sentido horario</td>
+                </tr>
+                <tr>
+                    <td><code>MOVE:-XXX</code></td>
+                    <td><code>MOVE:-45.0</code></td>
+                    <td>Gira 45 grados en sentido antihorario</td>
+                </tr>
+                <tr>
+                    <td><code>STOP</code></td>
+                    <td><code>STOP</code></td>
+                    <td>Detiene el motor inmediatamente</td>
+                </tr>
+                <tr>
+                    <td><code>HOME</code></td>
+                    <td><code>HOME</code></td>
+                    <td>Establece la posicion actual como 0°</td>
+                </tr>
+                <tr>
+                    <td><code>GETPOS</code></td>
+                    <td><code>GETPOS</code></td>
+                    <td>Solicita la posicion actual</td>
+                </tr>
+            </table>
+
+            <h3>5.2 Codigo Completo del ESP32</h3>
+
+            <p>
+                Copia el siguiente codigo completo. No omitas ninguna parte, todo es necesario
+                para que funcione correctamente.
+            </p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>📁 ESP32_MotorControl.ino</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Codigo</button>
+                </div>
+                <pre><code>/*
+ * ESP32 Motor Control - 28BYJ-48 Stepper Motor
+ *
+ * Control de motor paso a paso 28BYJ-48 via Bluetooth BLE
+ * Compatible con la aplicacion .NET MAUI MotorControlApp
+ *
+ * Hardware:
+ * - ESP32 DevKit V1
+ * - Motor 28BYJ-48 con driver ULN2003
+ *
+ * Conexiones:
+ * - IN1 -&gt; GPIO 14
+ * - IN2 -&gt; GPIO 27
+ * - IN3 -&gt; GPIO 26
+ * - IN4 -&gt; GPIO 25
+ *
+ * Autor: Tostatronic
+ */
+
+#include &lt;BLEDevice.h&gt;
+#include &lt;BLEServer.h&gt;
+#include &lt;BLEUtils.h&gt;
+#include &lt;BLE2902.h&gt;
+
+// ============ CONFIGURACION DEL MOTOR ============
+
+// Pines del motor (ULN2003)
+#define IN1 14
+#define IN2 27
+#define IN3 26
+#define IN4 25
+
+// Configuracion del motor 28BYJ-48
+// El motor tiene 2048 pasos por revolucion (con reduccion de engranajes)
+// En modo half-step son 4096 pasos por revolucion
+#define STEPS_PER_REVOLUTION 2048  // Modo full-step
+#define STEP_DELAY_US 2000         // Microsegundos entre pasos (ajusta para velocidad)
+
+// ============ CONFIGURACION BLE ============
+
+// UUIDs del servicio UART (Nordic UART Service)
+#define SERVICE_UUID           "6E400001-B5A3-F393-E0A9-E50E24DCCA9E"
+#define CHARACTERISTIC_UUID_RX "6E400002-B5A3-F393-E0A9-E50E24DCCA9E"  // Recibir datos
+#define CHARACTERISTIC_UUID_TX "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"  // Enviar datos
+
+// Nombre del dispositivo BLE
+#define DEVICE_NAME "ESP32_Motor_Control"
+
+// ============ VARIABLES GLOBALES ============
+
+BLEServer* pServer = NULL;
+BLECharacteristic* pTxCharacteristic = NULL;
+bool deviceConnected = false;
+bool oldDeviceConnected = false;
+
+// Estado del motor
+float currentPositionDegrees = 0.0;
+float targetPositionDegrees = 0.0;
+bool isMoving = false;
+bool stopRequested = false;
+
+// Buffer para comandos
+String commandBuffer = "";
+
+// Secuencia de pasos (full-step mode para mayor torque)
+// Secuencia: IN1, IN2, IN3, IN4
+const int stepSequence[4][4] = {
+  {1, 0, 0, 1},
+  {1, 1, 0, 0},
+  {0, 1, 1, 0},
+  {0, 0, 1, 1}
+};
+
+int currentStep = 0;
+
+// ============ DECLARACIONES ADELANTADAS ============
+
+void processCommand(String cmd);
+void sendData(String data);
+void sendPosition();
+
+// ============ CALLBACKS BLE ============
+
+class ServerCallbacks: public BLEServerCallbacks {
+    void onConnect(BLEServer* pServer) {
+      deviceConnected = true;
+      Serial.println("Cliente conectado");
+    };
+
+    void onDisconnect(BLEServer* pServer) {
+      deviceConnected = false;
+      Serial.println("Cliente desconectado");
+    }
+};
+
+class RxCallbacks: public BLECharacteristicCallbacks {
+    void onWrite(BLECharacteristic *pCharacteristic) {
+      String rxValue = pCharacteristic-&gt;getValue();
+
+      if (rxValue.length() &gt; 0) {
+        for (unsigned int i = 0; i &lt; rxValue.length(); i++) {
+          char c = rxValue[i];
+
+          if (c == '\n' || c == '\r') {
+            if (commandBuffer.length() &gt; 0) {
+              processCommand(commandBuffer);
+              commandBuffer = "";
+            }
+          } else {
+            commandBuffer += c;
+          }
+        }
+      }
+    }
+};
+
+// ============ FUNCIONES DEL MOTOR ============
+
+void setupMotorPins() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  // Apagar todas las bobinas inicialmente
+  disableMotor();
+}
+
+void disableMotor() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
+
+void setStep(int step) {
+  digitalWrite(IN1, stepSequence[step][0]);
+  digitalWrite(IN2, stepSequence[step][1]);
+  digitalWrite(IN3, stepSequence[step][2]);
+  digitalWrite(IN4, stepSequence[step][3]);
+}
+
+void stepMotor(int direction) {
+  // direction: 1 = horario, -1 = antihorario
+  currentStep += direction;
+
+  if (currentStep &gt; 3) currentStep = 0;
+  if (currentStep &lt; 0) currentStep = 3;
+
+  setStep(currentStep);
+  delayMicroseconds(STEP_DELAY_US);
+}
+
+float degreesToSteps(float degrees) {
+  return (degrees / 360.0) * STEPS_PER_REVOLUTION;
+}
+
+void moveMotorDegrees(float degrees) {
+  if (isMoving) {
+    sendData("ERROR:Motor ya en movimiento");
+    return;
+  }
+
+  isMoving = true;
+  stopRequested = false;
+
+  // Guardar posicion inicial y calcular posicion objetivo
+  float startPosition = currentPositionDegrees;
+  float targetPosition = startPosition + degrees;
+
+  // Calcular pasos necesarios
+  long steps = abs((long)round(degreesToSteps(degrees)));
+  int direction = (degrees &gt;= 0) ? 1 : -1;
+  long stepsCompleted = 0;
+
+  sendData("MOVING:1");
+  Serial.print("Moviendo ");
+  Serial.print(degrees);
+  Serial.print(" grados (");
+  Serial.print(steps);
+  Serial.println(" pasos)");
+
+  // Ejecutar movimiento
+  for (long i = 0; i &lt; steps &amp;&amp; !stopRequested; i++) {
+    stepMotor(direction);
+    stepsCompleted++;
+
+    // Permitir que BLE procese eventos cada 500 pasos
+    if (i % 500 == 0) {
+      delay(1);
+    }
+  }
+
+  // Calcular posicion final basada en pasos completados
+  float degreesCompleted = (stepsCompleted * 360.0) / STEPS_PER_REVOLUTION;
+  currentPositionDegrees = startPosition + (direction * degreesCompleted);
+
+  // Normalizar posicion entre 0 y 360
+  while (currentPositionDegrees &gt;= 360.0) currentPositionDegrees -= 360.0;
+  while (currentPositionDegrees &lt; 0.0) currentPositionDegrees += 360.0;
+
+  // Redondear a 1 decimal para evitar errores de precision
+  currentPositionDegrees = round(currentPositionDegrees * 10.0) / 10.0;
+
+  // Apagar motor para evitar calentamiento
+  disableMotor();
+
+  isMoving = false;
+  stopRequested = false;
+
+  // Enviar posicion final
+  sendPosition();
+  sendData("MOVING:0");
+
+  Serial.print("Posicion final: ");
+  Serial.println(currentPositionDegrees);
+}
+
+void stopMotor() {
+  if (isMoving) {
+    stopRequested = true;
+    Serial.println("Parada solicitada");
+  }
+  disableMotor();
+}
+
+void setHome() {
+  currentPositionDegrees = 0.0;
+  sendPosition();
+  sendData("ACK");
+  Serial.println("Home establecido");
+}
+
+// ============ FUNCIONES DE COMUNICACION ============
+
+void sendData(String data) {
+  if (deviceConnected &amp;&amp; pTxCharacteristic != NULL) {
+    pTxCharacteristic-&gt;setValue(data.c_str());
+    pTxCharacteristic-&gt;notify();
+    delay(10);  // Dar tiempo para que se envie
+  }
+  Serial.print("TX: ");
+  Serial.println(data);
+}
+
+void sendPosition() {
+  String posStr = "POS:" + String(currentPositionDegrees, 1);
+  sendData(posStr);
+}
+
+void processCommand(String cmd) {
+  cmd.trim();
+  cmd.toUpperCase();
+
+  Serial.print("Comando recibido: ");
+  Serial.println(cmd);
+
+  if (cmd.startsWith("MOVE:")) {
+    // Comando de movimiento: MOVE:XXX.X
+    String valueStr = cmd.substring(5);
+    float degrees = valueStr.toFloat();
+
+    sendData("ACK");
+    moveMotorDegrees(degrees);
+  }
+  else if (cmd == "STOP") {
+    stopMotor();
+    sendData("ACK");
+    sendPosition();
+  }
+  else if (cmd == "HOME") {
+    setHome();
+  }
+  else if (cmd == "GETPOS") {
+    sendPosition();
+  }
+  else if (cmd == "STATUS") {
+    // Enviar estado completo
+    sendPosition();
+    sendData(isMoving ? "MOVING:1" : "MOVING:0");
+  }
+  else {
+    sendData("ERROR:Comando no reconocido");
+  }
+}
+
+// ============ CONFIGURACION BLE ============
+
+void setupBLE() {
+  Serial.println("Iniciando BLE...");
+
+  // Inicializar BLE
+  BLEDevice::init(DEVICE_NAME);
+
+  // Crear servidor
+  pServer = BLEDevice::createServer();
+  pServer-&gt;setCallbacks(new ServerCallbacks());
+
+  // Crear servicio
+  BLEService *pService = pServer-&gt;createService(SERVICE_UUID);
+
+  // Crear caracteristica TX (notificaciones hacia la app)
+  pTxCharacteristic = pService-&gt;createCharacteristic(
+    CHARACTERISTIC_UUID_TX,
+    BLECharacteristic::PROPERTY_NOTIFY
+  );
+  pTxCharacteristic-&gt;addDescriptor(new BLE2902());
+
+  // Crear caracteristica RX (recibir comandos de la app)
+  BLECharacteristic *pRxCharacteristic = pService-&gt;createCharacteristic(
+    CHARACTERISTIC_UUID_RX,
+    BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR
+  );
+  pRxCharacteristic-&gt;setCallbacks(new RxCallbacks());
+
+  // Iniciar servicio
+  pService-&gt;start();
+
+  // Iniciar advertising
+  BLEAdvertising *pAdvertising = BLEDevice::getAdvertising();
+  pAdvertising-&gt;addServiceUUID(SERVICE_UUID);
+  pAdvertising-&gt;setScanResponse(true);
+  pAdvertising-&gt;setMinPreferred(0x06);
+  pAdvertising-&gt;setMinPreferred(0x12);
+  BLEDevice::startAdvertising();
+
+  Serial.println("BLE listo - Esperando conexion...");
+  Serial.print("Nombre del dispositivo: ");
+  Serial.println(DEVICE_NAME);
+}
+
+// ============ SETUP Y LOOP ============
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("\n=== ESP32 Motor Control ===");
+  Serial.println("Motor: 28BYJ-48");
+  Serial.println("Driver: ULN2003");
+
+  // Configurar pines del motor
+  setupMotorPins();
+
+  // Configurar BLE
+  setupBLE();
+
+  Serial.println("\nSistema listo!");
+  Serial.println("Comandos disponibles:");
+  Serial.println("  MOVE:XXX.X - Mover XXX.X grados");
+  Serial.println("  STOP       - Detener motor");
+  Serial.println("  HOME       - Establecer posicion actual como 0");
+  Serial.println("  GETPOS     - Obtener posicion actual");
+  Serial.println("  STATUS     - Obtener estado completo");
+}
+
+void loop() {
+  // Manejar reconexion BLE
+  if (!deviceConnected &amp;&amp; oldDeviceConnected) {
+    delay(500);  // Dar tiempo al stack BLE
+    pServer-&gt;startAdvertising();
+    Serial.println("Reiniciando advertising...");
+    oldDeviceConnected = deviceConnected;
+  }
+
+  if (deviceConnected &amp;&amp; !oldDeviceConnected) {
+    oldDeviceConnected = deviceConnected;
+    // Enviar estado inicial
+    delay(100);
+    sendPosition();
+  }
+
+  // Leer comandos desde Serial (para debug)
+  if (Serial.available()) {
+    String serialCmd = Serial.readStringUntil('\n');
+    serialCmd.trim();
+    if (serialCmd.length() &gt; 0) {
+      processCommand(serialCmd);
+    }
+  }
+
+  delay(10);  // Pequena pausa para estabilidad
+}</code></pre>
+            </div>
+
+            <h3>5.3 Cargando el Codigo al ESP32</h3>
+
+            <div class="step-highlight">
+                <h4>Sigue estos pasos:</h4>
+                <ol>
+                    <li>Conecta el ESP32 a tu computadora con el cable USB</li>
+                    <li>Abre Arduino IDE</li>
+                    <li>Copia y pega el codigo anterior en un nuevo sketch</li>
+                    <li>Ve a <strong>Tools → Board</strong> y selecciona "ESP32 Dev Module"</li>
+                    <li>Ve a <strong>Tools → Port</strong> y selecciona el puerto de tu ESP32</li>
+                    <li>Haz clic en el boton <strong>Upload</strong> (flecha hacia la derecha)</li>
+                    <li>Espera a que termine la compilacion y carga</li>
+                </ol>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_11.webp" class="img-responsive">
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_12.webp" class="img-responsive">
+            </div>
+
+            <h3>5.4 Probando el ESP32</h3>
+
+            <p>
+                Antes de pasar a la aplicacion movil, verifiquemos que el ESP32 funciona correctamente.
+            </p>
+
+            <div class="step-highlight">
+                <h4>Prueba con el Monitor Serial:</h4>
+                <ol>
+                    <li>Abre el Monitor Serial: <strong>Tools → Serial Monitor</strong></li>
+                    <li>Configura la velocidad a <strong>115200 baud</strong></li>
+                    <li>Deberias ver el mensaje "=== ESP32 Motor Control ==="</li>
+                    <li>Escribe <code>MOVE:90</code> y presiona Enter</li>
+                    <li>El motor deberia girar 90 grados</li>
+                </ol>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_13.webp" class="img-responsive">
+            </div>
+
+            <div class="success-box">
+                <strong>✅ Si el motor giro:</strong> ¡Felicidades! El hardware esta funcionando correctamente.
+                Puedes continuar con la aplicacion movil.
+            </div>
+
+            <div class="danger-box">
+                <strong>❌ Si el motor NO giro:</strong> Revisa las conexiones, especialmente los pines
+                GPIO 14, 25, 26, 27 y las conexiones de tierra (GND).
+            </div>
+        </section>
+
+        <!-- PASO 6: Creando el Proyecto MAUI -->
+        <section id="paso6" class="tutorial-section">
+            <h2><span class="step-number">6</span>Creando el Proyecto .NET MAUI</h2>
+
+            <p>
+                Ahora vamos a crear la aplicacion movil. Usaremos .NET MAUI que nos permite crear
+                una sola aplicacion que funciona en Android e iOS.
+            </p>
+
+            <h3>6.1 Crear el Proyecto</h3>
+
+            <div class="step-highlight">
+                <h4>En Visual Studio:</h4>
+                <ol>
+                    <li>Abre Visual Studio 2022</li>
+                    <li>Selecciona <strong>"Create a new project"</strong></li>
+                    <li>Busca <strong>".NET MAUI App"</strong> y seleccionalo</li>
+                    <li>Nombra el proyecto: <strong>MotorControlApp</strong></li>
+                    <li>Selecciona <strong>.NET 9.0</strong> como framework</li>
+                    <li>Click en <strong>Create</strong></li>
+                </ol>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_14.webp" class="img-responsive">
+            </div>
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_15.webp" class="img-responsive">
+            </div>
+
+            <h3>6.2 Instalar Paquetes NuGet</h3>
+
+            <p>
+                Necesitamos instalar dos paquetes adicionales para el Bluetooth y el patron MVVM.
+            </p>
+
+            <div class="step-highlight">
+                <h4>Instalar paquetes:</h4>
+                <ol>
+                    <li>Click derecho en el proyecto → <strong>Manage NuGet Packages</strong></li>
+                    <li>Busca e instala: <strong>Plugin.BLE</strong> (version 3.1.0)</li>
+                    <li>Busca e instala: <strong>CommunityToolkit.Mvvm</strong> (version 8.4.0)</li>
+                </ol>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_16.webp" class="img-responsive">
+            </div>
+
+            <h3>6.3 Estructura del Proyecto</h3>
+
+            <p>
+                Vamos a crear la siguiente estructura de carpetas para organizar nuestro codigo:
+            </p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>📂 Estructura del Proyecto</span>
+                </div>
+                <pre><code>MotorControlApp/
+├── App.xaml
+├── App.xaml.cs
+├── MauiProgram.cs
+├── MainPage.xaml
+├── MainPage.xaml.cs
+├── Services/                   ← Crear esta carpeta
+│   ├── IBluetoothService.cs
+│   └── BluetoothService.cs
+├── ViewModels/                 ← Crear esta carpeta
+│   └── MainViewModel.cs
+└── Platforms/
+    └── Android/
+        └── AndroidManifest.xml </code></pre>
+            </div>
+
+            <div class="step-highlight">
+                <h4>Crear las carpetas:</h4>
+                <ol>
+                    <li>Click derecho en el proyecto → <strong>Add → New Folder</strong></li>
+                    <li>Nombra la carpeta <strong>Services</strong></li>
+                    <li>Repite para crear la carpeta <strong>ViewModels</strong></li>
+                </ol>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_17.webp" class="img-responsive">
+            </div>
+        </section>
+
+        <!-- PASO 7: Desarrollando la App -->
+        <section id="paso7" class="tutorial-section">
+            <h2><span class="step-number">7</span>Desarrollando la Aplicacion Movil</h2>
+
+            <p>
+                Ahora viene la parte mas larga: escribir el codigo de la aplicacion.
+                He dividido esto en archivos para que sea mas facil de seguir.
+            </p>
+
+            <h3>7.1 Interface del Servicio Bluetooth</h3>
+
+            <p>Primero, creamos la interfaz que define las operaciones Bluetooth disponibles.</p>
+
+            <div class="step-highlight">
+                <h4>Crear el archivo:</h4>
+                <ol>
+                    <li>Click derecho en carpeta <strong>Services</strong></li>
+                    <li>Add → Class</li>
+                    <li>Nombrar: <strong>IBluetoothService.cs</strong></li>
+                </ol>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>📁 Services/IBluetoothService.cs</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Codigo</button>
+                </div>
+                <pre><code>using Plugin.BLE.Abstractions;
+using Plugin.BLE.Abstractions.Contracts;
+
+namespace MotorControlApp.Services;
+
+public interface IBluetoothService
+{
+    bool IsBluetoothEnabled { get; }
+    bool IsConnected { get; }
+    string? ConnectedDeviceName { get; }
+    BluetoothState State { get; }
+
+    event EventHandler&lt;string&gt;? DataReceived;
+    event EventHandler&lt;bool&gt;? ConnectionStateChanged;
+
+    Task&lt;bool&gt; CheckAndRequestPermissionsAsync();
+    Task&lt;IEnumerable&lt;IDevice&gt;&gt; ScanForDevicesAsync(CancellationToken cancellationToken = default);
+    Task&lt;bool&gt; ConnectToDeviceAsync(IDevice device);
+    Task DisconnectAsync();
+    Task&lt;bool&gt; SendDataAsync(string data);
+}</code></pre>
+            </div>
+
+            <h3>7.2 Implementacion del Servicio Bluetooth</h3>
+
+            <p>Esta es la implementacion real de la comunicacion Bluetooth.</p>
+
+            <div class="step-highlight">
+                <h4>Crear el archivo:</h4>
+                <ol>
+                    <li>Click derecho en carpeta <strong>Services</strong></li>
+                    <li>Add → Class</li>
+                    <li>Nombrar: <strong>BluetoothService.cs</strong></li>
+                </ol>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>📁 Services/BluetoothService.cs</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Codigo</button>
+                </div>
+                <pre><code>using Plugin.BLE;
+using Plugin.BLE.Abstractions;
+using Plugin.BLE.Abstractions.Contracts;
+using Plugin.BLE.Abstractions.EventArgs;
+using System.Text;
+
+namespace MotorControlApp.Services;
+
+public class BluetoothService : IBluetoothService
+{
+    // Nordic UART Service UUIDs
+    private static readonly Guid UartServiceUuid = Guid.Parse("6E400001-B5A3-F393-E0A9-E50E24DCCA9E");
+    private static readonly Guid UartTxCharacteristicUuid = Guid.Parse("6E400002-B5A3-F393-E0A9-E50E24DCCA9E");
+    private static readonly Guid UartRxCharacteristicUuid = Guid.Parse("6E400003-B5A3-F393-E0A9-E50E24DCCA9E");
+
+    private readonly IBluetoothLE _bluetoothLE;
+    private readonly IAdapter _adapter;
+    private IDevice? _connectedDevice;
+    private ICharacteristic? _txCharacteristic;
+    private ICharacteristic? _rxCharacteristic;
+    private readonly List&lt;IDevice&gt; _discoveredDevices = new();
+
+    public bool IsBluetoothEnabled =&gt; _bluetoothLE.State == BluetoothState.On;
+    public bool IsConnected =&gt; _connectedDevice != null &amp;&amp; _connectedDevice.State == DeviceState.Connected;
+    public string? ConnectedDeviceName =&gt; _connectedDevice?.Name;
+    public BluetoothState State =&gt; _bluetoothLE.State;
+
+    public event EventHandler&lt;string&gt;? DataReceived;
+    public event EventHandler&lt;bool&gt;? ConnectionStateChanged;
+
+    public BluetoothService()
+    {
+        _bluetoothLE = CrossBluetoothLE.Current;
+        _adapter = CrossBluetoothLE.Current.Adapter;
+
+        _adapter.DeviceDiscovered += OnDeviceDiscovered;
+        _adapter.DeviceConnected += OnDeviceConnected;
+        _adapter.DeviceDisconnected += OnDeviceDisconnected;
+    }
+
+    public async Task&lt;bool&gt; CheckAndRequestPermissionsAsync()
+    {
+        try
+        {
+            var status = await Permissions.CheckStatusAsync&lt;Permissions.Bluetooth&gt;();
+            if (status != PermissionStatus.Granted)
+            {
+                status = await Permissions.RequestAsync&lt;Permissions.Bluetooth&gt;();
+            }
+
+            var locationStatus = await Permissions.CheckStatusAsync&lt;Permissions.LocationWhenInUse&gt;();
+            if (locationStatus != PermissionStatus.Granted)
+            {
+                locationStatus = await Permissions.RequestAsync&lt;Permissions.LocationWhenInUse&gt;();
+            }
+
+            return status == PermissionStatus.Granted &amp;&amp; locationStatus == PermissionStatus.Granted;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Error requesting permissions: {ex.Message}");
+            return false;
+        }
+    }
+
+    public async Task&lt;IEnumerable&lt;IDevice&gt;&gt; ScanForDevicesAsync(CancellationToken cancellationToken = default)
+    {
+        _discoveredDevices.Clear();
+
+        try
+        {
+            var scanCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            scanCts.CancelAfter(TimeSpan.FromSeconds(10));
+
+            await _adapter.StartScanningForDevicesAsync(
+                serviceUuids: null,
+                deviceFilter: device =&gt; !string.IsNullOrEmpty(device.Name),
+                allowDuplicatesKey: false,
+                cancellationToken: scanCts.Token
+            );
+        }
+        catch (OperationCanceledException)
+        {
+            // Scan timeout - this is expected
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Scan error: {ex.Message}");
+        }
+
+        return _discoveredDevices.ToList();
+    }
+
+    private void OnDeviceDiscovered(object? sender, DeviceEventArgs e)
+    {
+        if (!_discoveredDevices.Any(d =&gt; d.Id == e.Device.Id))
+        {
+            _discoveredDevices.Add(e.Device);
+        }
+    }
+
+    public async Task&lt;bool&gt; ConnectToDeviceAsync(IDevice device)
+    {
+        try
+        {
+            await _adapter.StopScanningForDevicesAsync();
+
+            var connectParameters = new ConnectParameters(
+                autoConnect: false,
+                forceBleTransport: true
+            );
+
+            await _adapter.ConnectToDeviceAsync(device, connectParameters);
+            _connectedDevice = device;
+
+            // Get UART service
+            var service = await device.GetServiceAsync(UartServiceUuid);
+            if (service == null)
+            {
+                System.Diagnostics.Debug.WriteLine("UART service not found");
+                await DisconnectAsync();
+                return false;
+            }
+
+            // Get TX characteristic (to write commands)
+            _txCharacteristic = await service.GetCharacteristicAsync(UartTxCharacteristicUuid);
+
+            // Get RX characteristic (to receive notifications)
+            _rxCharacteristic = await service.GetCharacteristicAsync(UartRxCharacteristicUuid);
+
+            if (_txCharacteristic == null || _rxCharacteristic == null)
+            {
+                System.Diagnostics.Debug.WriteLine("UART characteristics not found");
+                await DisconnectAsync();
+                return false;
+            }
+
+            // Subscribe to notifications
+            _rxCharacteristic.ValueUpdated += OnCharacteristicValueUpdated;
+            await _rxCharacteristic.StartUpdatesAsync();
+
+            ConnectionStateChanged?.Invoke(this, true);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Connection error: {ex.Message}");
+            await DisconnectAsync();
+            return false;
+        }
+    }
+
+    private void OnCharacteristicValueUpdated(object? sender, CharacteristicUpdatedEventArgs e)
+    {
+        try
+        {
+            var bytes = e.Characteristic.Value;
+            if (bytes != null &amp;&amp; bytes.Length &gt; 0)
+            {
+                var data = Encoding.UTF8.GetString(bytes);
+                DataReceived?.Invoke(this, data);
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Error processing received data: {ex.Message}");
+        }
+    }
+
+    public async Task DisconnectAsync()
+    {
+        try
+        {
+            if (_rxCharacteristic != null)
+            {
+                _rxCharacteristic.ValueUpdated -= OnCharacteristicValueUpdated;
+                await _rxCharacteristic.StopUpdatesAsync();
+            }
+
+            if (_connectedDevice != null)
+            {
+                await _adapter.DisconnectDeviceAsync(_connectedDevice);
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Disconnect error: {ex.Message}");
+        }
+        finally
+        {
+            _connectedDevice = null;
+            _txCharacteristic = null;
+            _rxCharacteristic = null;
+            ConnectionStateChanged?.Invoke(this, false);
+        }
+    }
+
+    public async Task&lt;bool&gt; SendDataAsync(string data)
+    {
+        if (_txCharacteristic == null || !IsConnected)
+        {
+            return false;
+        }
+
+        try
+        {
+            var bytes = Encoding.UTF8.GetBytes(data);
+            await _txCharacteristic.WriteAsync(bytes);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Send error: {ex.Message}");
+            return false;
+        }
+    }
+
+    private void OnDeviceConnected(object? sender, DeviceEventArgs e)
+    {
+        System.Diagnostics.Debug.WriteLine($"Device connected: {e.Device.Name}");
+    }
+
+    private void OnDeviceDisconnected(object? sender, DeviceEventArgs e)
+    {
+        if (_connectedDevice?.Id == e.Device.Id)
+        {
+            MainThread.BeginInvokeOnMainThread(async () =&gt;
+            {
+                await DisconnectAsync();
+            });
+        }
+    }
+}</code></pre>
+            </div>
+
+            <h3>7.3 ViewModel Principal</h3>
+
+            <p>El ViewModel contiene toda la logica de la interfaz de usuario.</p>
+
+            <div class="step-highlight">
+                <h4>Crear el archivo:</h4>
+                <ol>
+                    <li>Click derecho en carpeta <strong>ViewModels</strong></li>
+                    <li>Add → Class</li>
+                    <li>Nombrar: <strong>MainViewModel.cs</strong></li>
+                </ol>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>📁 ViewModels/MainViewModel.cs</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Codigo</button>
+                </div>
+                <pre><code>using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using MotorControlApp.Services;
+using Plugin.BLE.Abstractions.Contracts;
+using System.Collections.ObjectModel;
+
+namespace MotorControlApp.ViewModels;
+
+public partial class MainViewModel : ObservableObject
+{
+    private readonly IBluetoothService _bluetoothService;
+
+    [ObservableProperty]
+    private bool _isScanning;
+
+    [ObservableProperty]
+    private bool _isConnecting;
+
+    [ObservableProperty]
+    private bool _isConnected;
+
+    [ObservableProperty]
+    private string _connectionStatus = "Desconectado";
+
+    [ObservableProperty]
+    private string _connectedDeviceName = string.Empty;
+
+    [ObservableProperty]
+    private IDevice? _selectedDevice;
+
+    [ObservableProperty]
+    private string _targetDegrees = "0";
+
+    [ObservableProperty]
+    private string _currentPosition = "0";
+
+    [ObservableProperty]
+    private bool _isMotorMoving;
+
+    [ObservableProperty]
+    private string _statusMessage = string.Empty;
+
+    [ObservableProperty]
+    private bool _canSendCommand;
+
+    [ObservableProperty]
+    private bool _canConnect;
+
+    [ObservableProperty]
+    private bool _canScan = true;
+
+    public ObservableCollection&lt;IDevice&gt; DiscoveredDevices { get; } = new();
+
+    public MainViewModel(IBluetoothService bluetoothService)
+    {
+        _bluetoothService = bluetoothService;
+        _bluetoothService.DataReceived += OnDataReceived;
+        _bluetoothService.ConnectionStateChanged += OnConnectionStateChanged;
+
+        UpdateCommandStates();
+    }
+
+    private void OnConnectionStateChanged(object? sender, bool isConnected)
+    {
+        MainThread.BeginInvokeOnMainThread(() =&gt;
+        {
+            IsConnected = isConnected;
+            if (isConnected)
+            {
+                ConnectionStatus = "Conectado";
+                ConnectedDeviceName = _bluetoothService.ConnectedDeviceName ?? "Dispositivo";
+                StatusMessage = "Conexion exitosa";
+            }
+            else
+            {
+                ConnectionStatus = "Desconectado";
+                ConnectedDeviceName = string.Empty;
+                StatusMessage = "Conexion perdida";
+            }
+            UpdateCommandStates();
+        });
+    }
+
+    private void OnDataReceived(object? sender, string data)
+    {
+        MainThread.BeginInvokeOnMainThread(() =&gt;
+        {
+            ProcessReceivedData(data);
+        });
+    }
+
+    private void ProcessReceivedData(string data)
+    {
+        var trimmedData = data.Trim();
+
+        if (trimmedData.StartsWith("POS:"))
+        {
+            var posStr = trimmedData.Substring(4);
+            CurrentPosition = posStr;
+            IsMotorMoving = false;
+            StatusMessage = $"Posicion actual: {posStr} grados";
+        }
+        else if (trimmedData.StartsWith("MOVING:"))
+        {
+            var movingStr = trimmedData.Substring(7);
+            IsMotorMoving = movingStr == "1";
+            StatusMessage = IsMotorMoving ? "Motor en movimiento..." : "Motor detenido";
+        }
+        else if (trimmedData == "ACK")
+        {
+            StatusMessage = "Comando recibido";
+        }
+        else if (trimmedData.StartsWith("ERROR:"))
+        {
+            StatusMessage = $"Error: {trimmedData.Substring(6)}";
+        }
+    }
+
+    [RelayCommand]
+    private async Task ScanForDevicesAsync()
+    {
+        if (IsScanning) return;
+
+        try
+        {
+            IsScanning = true;
+            StatusMessage = "Verificando permisos...";
+
+            var hasPermissions = await _bluetoothService.CheckAndRequestPermissionsAsync();
+            if (!hasPermissions)
+            {
+                StatusMessage = "Se requieren permisos de Bluetooth y Ubicacion";
+                return;
+            }
+
+            if (!_bluetoothService.IsBluetoothEnabled)
+            {
+                StatusMessage = "Activa el Bluetooth en tu dispositivo";
+                return;
+            }
+
+            StatusMessage = "Buscando dispositivos...";
+            DiscoveredDevices.Clear();
+
+            var devices = await _bluetoothService.ScanForDevicesAsync();
+
+            foreach (var device in devices)
+            {
+                DiscoveredDevices.Add(device);
+            }
+
+            if (DiscoveredDevices.Count == 0)
+            {
+                StatusMessage = "No se encontraron dispositivos. Verifica que el ESP32 este encendido.";
+            }
+            else
+            {
+                StatusMessage = $"Se encontraron {DiscoveredDevices.Count} dispositivos";
+            }
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Error al escanear: {ex.Message}";
+        }
+        finally
+        {
+            IsScanning = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task ConnectToDeviceAsync()
+    {
+        if (SelectedDevice == null || IsConnecting) return;
+
+        try
+        {
+            IsConnecting = true;
+            StatusMessage = $"Conectando a {SelectedDevice.Name}...";
+
+            var success = await _bluetoothService.ConnectToDeviceAsync(SelectedDevice);
+
+            if (!success)
+            {
+                StatusMessage = "Error al conectar. Verifica que el dispositivo este encendido.";
+            }
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Error de conexion: {ex.Message}";
+        }
+        finally
+        {
+            IsConnecting = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task DisconnectAsync()
+    {
+        await _bluetoothService.DisconnectAsync();
+        StatusMessage = "Desconectado";
+    }
+
+    [RelayCommand]
+    private async Task SendMoveCommandAsync()
+    {
+        if (!IsConnected || string.IsNullOrEmpty(TargetDegrees)) return;
+
+        if (!double.TryParse(TargetDegrees, out var degrees))
+        {
+            StatusMessage = "Ingresa un valor numerico valido";
+            return;
+        }
+
+        var command = $"MOVE:{degrees:F1}\n";
+        var success = await _bluetoothService.SendDataAsync(command);
+
+        if (success)
+        {
+            IsMotorMoving = true;
+            StatusMessage = $"Enviando comando: girar {degrees} grados";
+        }
+        else
+        {
+            StatusMessage = "Error al enviar comando";
+        }
+    }
+
+    [RelayCommand]
+    private async Task StopMotorAsync()
+    {
+        if (!IsConnected) return;
+
+        var success = await _bluetoothService.SendDataAsync("STOP\n");
+
+        if (success)
+        {
+            StatusMessage = "Comando de parada enviado";
+        }
+        else
+        {
+            StatusMessage = "Error al enviar comando de parada";
+        }
+    }
+
+    [RelayCommand]
+    private async Task SetHomePositionAsync()
+    {
+        if (!IsConnected) return;
+
+        var success = await _bluetoothService.SendDataAsync("HOME\n");
+
+        if (success)
+        {
+            CurrentPosition = "0";
+            StatusMessage = "Posicion home establecida";
+        }
+        else
+        {
+            StatusMessage = "Error al establecer home";
+        }
+    }
+
+    [RelayCommand]
+    private async Task RequestPositionAsync()
+    {
+        if (!IsConnected) return;
+
+        var success = await _bluetoothService.SendDataAsync("GETPOS\n");
+
+        if (!success)
+        {
+            StatusMessage = "Error al solicitar posicion";
+        }
+    }
+
+    partial void OnIsConnectedChanged(bool value)
+    {
+        UpdateCommandStates();
+    }
+
+    partial void OnIsMotorMovingChanged(bool value)
+    {
+        UpdateCommandStates();
+    }
+
+    partial void OnSelectedDeviceChanged(IDevice? value)
+    {
+        UpdateCommandStates();
+    }
+
+    partial void OnIsScanningChanged(bool value)
+    {
+        UpdateCommandStates();
+    }
+
+    partial void OnIsConnectingChanged(bool value)
+    {
+        UpdateCommandStates();
+    }
+
+    private void UpdateCommandStates()
+    {
+        CanSendCommand = IsConnected &amp;&amp; !IsMotorMoving;
+        CanConnect = SelectedDevice != null &amp;&amp; !IsConnected &amp;&amp; !IsConnecting;
+        CanScan = !IsScanning &amp;&amp; !IsConnected &amp;&amp; !IsConnecting;
+    }
+}</code></pre>
+            </div>
+
+            <h3>7.4 Interfaz de Usuario (XAML)</h3>
+
+            <p>Ahora reemplazamos el contenido de MainPage.xaml con nuestra interfaz.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>📁 MainPage.xaml</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Codigo</button>
+                </div>
+                <pre><code>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+&lt;ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MotorControlApp.ViewModels"
+             x:Class="MotorControlApp.MainPage"
+             x:DataType="viewmodels:MainViewModel"
+             BackgroundColor="#F5F5F5"&gt;
+
+    &lt;ScrollView&gt;
+        &lt;VerticalStackLayout Padding="20" Spacing="16"&gt;
+
+            &lt;!-- Header --&gt;
+            &lt;Label Text="Control Motor 28BYJ-48"
+                   TextColor="#212121"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" /&gt;
+
+            &lt;Label Text="Control via Bluetooth ESP32"
+                   TextColor="#757575"
+                   FontSize="16"
+                   HorizontalOptions="Center" /&gt;
+
+            &lt;!-- Bluetooth Connection Section --&gt;
+            &lt;Frame BackgroundColor="#FFFFFF" BorderColor="#E0E0E0" CornerRadius="12" Padding="16" HasShadow="False"&gt;
+                &lt;VerticalStackLayout Spacing="12"&gt;
+
+                    &lt;Label Text="Conexion Bluetooth"
+                           TextColor="#2196F3"
+                           FontSize="18"
+                           FontAttributes="Bold" /&gt;
+
+                    &lt;!-- Connection Status --&gt;
+                    &lt;HorizontalStackLayout Spacing="8" VerticalOptions="Center"&gt;
+                        &lt;BoxView WidthRequest="12"
+                                 HeightRequest="12"
+                                 CornerRadius="6"
+                                 Color="{Binding IsConnected, Converter={StaticResource BoolToColorConverter}}" /&gt;
+                        &lt;Label Text="{Binding ConnectionStatus}"
+                               VerticalOptions="Center" /&gt;
+                        &lt;Label Text="{Binding ConnectedDeviceName}"
+                               TextColor="#2196F3"
+                               FontAttributes="Bold"
+                               IsVisible="{Binding IsConnected}"
+                               VerticalOptions="Center" /&gt;
+                    &lt;/HorizontalStackLayout&gt;
+
+                    &lt;!-- Scan Button --&gt;
+                    &lt;Button Text="{Binding IsScanning, Converter={StaticResource BoolToScanTextConverter}}"
+                            Command="{Binding ScanForDevicesCommand}"
+                            IsEnabled="{Binding CanScan}"
+                            BackgroundColor="#2196F3"
+                            TextColor="#FFFFFF" /&gt;
+
+                    &lt;!-- Device List --&gt;
+                    &lt;Label Text="Dispositivos encontrados:"
+                           IsVisible="{Binding DiscoveredDevices.Count, Converter={StaticResource IntToBoolConverter}}" /&gt;
+
+                    &lt;CollectionView ItemsSource="{Binding DiscoveredDevices}"
+                                    SelectionMode="Single"
+                                    SelectedItem="{Binding SelectedDevice}"
+                                    HeightRequest="150"
+                                    IsVisible="{Binding DiscoveredDevices.Count, Converter={StaticResource IntToBoolConverter}}"&gt;
+                        &lt;CollectionView.ItemTemplate&gt;
+                            &lt;DataTemplate x:DataType="{x:Null}"&gt;
+                                &lt;Border Padding="12"
+                                        Margin="0,4"
+                                        BackgroundColor="#F5F5F5"
+                                        Stroke="#E0E0E0"
+                                        StrokeShape="RoundRectangle 8"&gt;
+                                    &lt;VerticalStackLayout&gt;
+                                        &lt;Label Text="{Binding Name}"
+                                               FontAttributes="Bold"
+                                               FontSize="16"
+                                               TextColor="#212121" /&gt;
+                                        &lt;Label Text="{Binding Id}"
+                                               FontSize="12"
+                                               TextColor="#757575" /&gt;
+                                    &lt;/VerticalStackLayout&gt;
+                                &lt;/Border&gt;
+                            &lt;/DataTemplate&gt;
+                        &lt;/CollectionView.ItemTemplate&gt;
+                    &lt;/CollectionView&gt;
+
+                    &lt;!-- Connect/Disconnect Buttons --&gt;
+                    &lt;Grid ColumnDefinitions="*,*" ColumnSpacing="12"&gt;
+                        &lt;Button Grid.Column="0"
+                                Text="Conectar"
+                                Command="{Binding ConnectToDeviceCommand}"
+                                IsEnabled="{Binding CanConnect}"
+                                IsVisible="{Binding IsConnected, Converter={StaticResource InverseBoolConverter}}"
+                                BackgroundColor="#2196F3"
+                                TextColor="#FFFFFF" /&gt;
+
+                        &lt;Button Grid.Column="0"
+                                Text="Desconectar"
+                                BackgroundColor="#F44336"
+                                TextColor="#FFFFFF"
+                                Command="{Binding DisconnectCommand}"
+                                IsVisible="{Binding IsConnected}" /&gt;
+
+                        &lt;ActivityIndicator Grid.Column="1"
+                                           IsRunning="{Binding IsConnecting}"
+                                           IsVisible="{Binding IsConnecting}"
+                                           HorizontalOptions="Start"
+                                           VerticalOptions="Center"
+                                           Color="#2196F3" /&gt;
+                    &lt;/Grid&gt;
+
+                &lt;/VerticalStackLayout&gt;
+            &lt;/Frame&gt;
+
+            &lt;!-- Motor Control Section --&gt;
+            &lt;Frame IsVisible="{Binding IsConnected}" BackgroundColor="#FFFFFF" BorderColor="#E0E0E0" CornerRadius="12" Padding="16" HasShadow="False"&gt;
+                &lt;VerticalStackLayout Spacing="16"&gt;
+
+                    &lt;Label Text="Control del Motor"
+                           TextColor="#2196F3"
+                           FontSize="18"
+                           FontAttributes="Bold" /&gt;
+
+                    &lt;!-- Current Position Display --&gt;
+                    &lt;Frame BackgroundColor="#BBDEFB" Padding="20" BorderColor="#BBDEFB" HasShadow="False"&gt;
+                        &lt;VerticalStackLayout HorizontalOptions="Center"&gt;
+                            &lt;Label Text="Posicion Actual"
+                                   HorizontalOptions="Center"
+                                   TextColor="#1976D2" /&gt;
+                            &lt;HorizontalStackLayout HorizontalOptions="Center" Spacing="4"&gt;
+                                &lt;Label Text="{Binding CurrentPosition}"
+                                       FontSize="48"
+                                       FontAttributes="Bold"
+                                       TextColor="#1976D2"
+                                       HorizontalOptions="Center" /&gt;
+                                &lt;Label Text="grados"
+                                       FontSize="16"
+                                       TextColor="#1976D2"
+                                       VerticalOptions="Center" /&gt;
+                            &lt;/HorizontalStackLayout&gt;
+                            &lt;ActivityIndicator IsRunning="{Binding IsMotorMoving}"
+                                               IsVisible="{Binding IsMotorMoving}"
+                                               HeightRequest="20"
+                                               Color="#1976D2" /&gt;
+                            &lt;Label Text="En movimiento..."
+                                   IsVisible="{Binding IsMotorMoving}"
+                                   HorizontalOptions="Center"
+                                   TextColor="#1976D2"
+                                   FontSize="12" /&gt;
+                        &lt;/VerticalStackLayout&gt;
+                    &lt;/Frame&gt;
+
+                    &lt;!-- Target Degrees Input --&gt;
+                    &lt;VerticalStackLayout Spacing="8"&gt;
+                        &lt;Label Text="Grados a girar:" /&gt;
+                        &lt;Grid ColumnDefinitions="*,Auto" ColumnSpacing="12"&gt;
+                            &lt;Entry Grid.Column="0"
+                                   Text="{Binding TargetDegrees}"
+                                   Keyboard="Numeric"
+                                   Placeholder="Ej: 90, -45, 360"
+                                   BackgroundColor="#FFFFFF" /&gt;
+                            &lt;Label Grid.Column="1"
+                                   Text="grados"
+                                   FontSize="16"
+                                   VerticalOptions="Center" /&gt;
+                        &lt;/Grid&gt;
+                        &lt;Label Text="Positivo = horario, Negativo = antihorario"
+                               FontSize="12"
+                               TextColor="#757575" /&gt;
+                    &lt;/VerticalStackLayout&gt;
+
+                    &lt;!-- Control Buttons --&gt;
+                    &lt;Button Text="Girar Motor"
+                            Command="{Binding SendMoveCommandCommand}"
+                            IsEnabled="{Binding CanSendCommand}"
+                            BackgroundColor="#2196F3"
+                            TextColor="#FFFFFF" /&gt;
+
+                    &lt;Grid ColumnDefinitions="*,*" ColumnSpacing="12"&gt;
+                        &lt;Button Grid.Column="0"
+                                Text="Detener"
+                                BackgroundColor="#FFC107"
+                                TextColor="#000000"
+                                Command="{Binding StopMotorCommand}" /&gt;
+
+                        &lt;Button Grid.Column="1"
+                                Text="Establecer Home"
+                                BackgroundColor="#FFFFFF"
+                                TextColor="#2196F3"
+                                BorderColor="#2196F3"
+                                BorderWidth="2"
+                                Command="{Binding SetHomePositionCommand}" /&gt;
+                    &lt;/Grid&gt;
+
+                    &lt;Button Text="Actualizar Posicion"
+                            BackgroundColor="#FFFFFF"
+                            TextColor="#2196F3"
+                            BorderColor="#2196F3"
+                            BorderWidth="2"
+                            Command="{Binding RequestPositionCommand}" /&gt;
+
+                &lt;/VerticalStackLayout&gt;
+            &lt;/Frame&gt;
+
+            &lt;!-- Status Message --&gt;
+            &lt;Frame BackgroundColor="#EEEEEE" Padding="12" BorderColor="#E0E0E0" HasShadow="False"&gt;
+                &lt;Label Text="{Binding StatusMessage}"
+                       HorizontalOptions="Center"
+                       TextColor="#757575" /&gt;
+            &lt;/Frame&gt;
+
+        &lt;/VerticalStackLayout&gt;
+    &lt;/ScrollView&gt;
+
+&lt;/ContentPage&gt;</code></pre>
+            </div>
+
+            <h3>7.5 Code-Behind y Convertidores</h3>
+
+            <p>Reemplaza el contenido de MainPage.xaml.cs:</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>📁 MainPage.xaml.cs</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Codigo</button>
+                </div>
+                <pre><code>using MotorControlApp.ViewModels;
+using System.Globalization;
+
+namespace MotorControlApp;
+
+public partial class MainPage : ContentPage
+{
+    public MainPage(MainViewModel viewModel)
+    {
+        InitializeComponent();
+        BindingContext = viewModel;
+    }
+}
+
+// Converter: bool to color (green/red for connection status)
+public class BoolToColorConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is bool isConnected)
+        {
+            return isConnected ? Colors.Green : Colors.Red;
+        }
+        return Colors.Gray;
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+// Converter: bool to scan button text
+public class BoolToScanTextConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is bool isScanning)
+        {
+            return isScanning ? "Buscando..." : "Buscar Dispositivos";
+        }
+        return "Buscar Dispositivos";
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+// Converter: int to bool (for visibility based on count)
+public class IntToBoolConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is int count)
+        {
+            return count &gt; 0;
+        }
+        return false;
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+// Converter: inverse bool
+public class InverseBoolConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is bool boolValue)
+        {
+            return !boolValue;
+        }
+        return true;
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}</code></pre>
+            </div>
+
+            <h3>7.6 Configuracion de la Aplicacion</h3>
+
+            <p>Reemplaza el contenido de App.xaml:</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>📁 App.xaml</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Codigo</button>
+                </div>
+                <pre><code>&lt;?xml version = "1.0" encoding = "UTF-8" ?&gt;
+&lt;Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MotorControlApp"
+             x:Class="MotorControlApp.App"&gt;
+    &lt;Application.Resources&gt;
+        &lt;ResourceDictionary&gt;
+            &lt;ResourceDictionary.MergedDictionaries&gt;
+                &lt;ResourceDictionary Source="Resources/Styles/Colors.xaml" /&gt;
+                &lt;ResourceDictionary Source="Resources/Styles/Styles.xaml" /&gt;
+            &lt;/ResourceDictionary.MergedDictionaries&gt;
+
+            &lt;!-- Converters --&gt;
+            &lt;local:BoolToColorConverter x:Key="BoolToColorConverter" /&gt;
+            &lt;local:BoolToScanTextConverter x:Key="BoolToScanTextConverter" /&gt;
+            &lt;local:IntToBoolConverter x:Key="IntToBoolConverter" /&gt;
+            &lt;local:InverseBoolConverter x:Key="InverseBoolConverter" /&gt;
+        &lt;/ResourceDictionary&gt;
+    &lt;/Application.Resources&gt;
+&lt;/Application&gt;</code></pre>
+            </div>
+
+            <h3>7.7 MauiProgram.cs (Inyeccion de Dependencias)</h3>
+
+            <p>Reemplaza el contenido de MauiProgram.cs:</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>📁 MauiProgram.cs</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Codigo</button>
+                </div>
+                <pre><code>using Microsoft.Extensions.Logging;
+using MotorControlApp.Services;
+using MotorControlApp.ViewModels;
+
+namespace MotorControlApp;
+
+public static class MauiProgram
+{
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp&lt;App&gt;()
+            .ConfigureFonts(fonts =&gt;
+            {
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            });
+
+        // Register services
+        builder.Services.AddSingleton&lt;IBluetoothService, BluetoothService&gt;();
+
+        // Register ViewModels
+        builder.Services.AddSingleton&lt;MainViewModel&gt;();
+
+        // Register Pages
+        builder.Services.AddSingleton&lt;MainPage&gt;();
+
+#if DEBUG
+        builder.Logging.AddDebug();
+#endif
+
+        return builder.Build();
+    }
+}</code></pre>
+            </div>
+
+            <h3>7.8 Permisos de Android</h3>
+
+            <p>
+                Para que la aplicacion pueda usar Bluetooth en Android, necesitamos configurar
+                los permisos en el archivo AndroidManifest.xml.
+            </p>
+
+            <div class="step-highlight">
+                <h4>Ubicacion del archivo:</h4>
+                <p><code>Platforms/Android/AndroidManifest.xml</code></p>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>📁 Platforms/Android/AndroidManifest.xml</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Codigo</button>
+                </div>
+                <pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+    &lt;application android:allowBackup="true"
+                 android:icon="@mipmap/appicon"
+                 android:roundIcon="@mipmap/appicon_round"
+                 android:supportsRtl="true"&gt;
+    &lt;/application&gt;
+
+    &lt;!-- Permisos para Bluetooth (Android 11 y anteriores) --&gt;
+    &lt;uses-permission android:name="android.permission.BLUETOOTH" /&gt;
+    &lt;uses-permission android:name="android.permission.BLUETOOTH_ADMIN" /&gt;
+
+    &lt;!-- Permisos para Bluetooth (Android 12+) --&gt;
+    &lt;uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+                     android:usesPermissionFlags="neverForLocation" /&gt;
+    &lt;uses-permission android:name="android.permission.BLUETOOTH_CONNECT" /&gt;
+
+    &lt;!-- Permisos de ubicacion (requeridos para BLE scanning) --&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /&gt;
+
+    &lt;!-- Declarar uso de Bluetooth LE --&gt;
+    &lt;uses-feature android:name="android.hardware.bluetooth_le" android:required="true" /&gt;
+&lt;/manifest&gt;</code></pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Importante:</strong> En Android 12 y superior, se requieren permisos
+                adicionales de Bluetooth que el usuario debe aceptar cuando abra la aplicacion
+                por primera vez.
+            </div>
+        </section>
+
+        <!-- PASO 8: Probando el Sistema -->
+        <section id="paso8" class="tutorial-section">
+            <h2><span class="step-number">8</span>Probando el Sistema Completo</h2>
+
+            <p>
+                ¡Llegamos al momento de la verdad! Vamos a probar que todo funciona correctamente.
+            </p>
+
+            <h3>8.1 Compilar y Ejecutar la App</h3>
+
+            <div class="step-highlight">
+                <h4>En Visual Studio:</h4>
+                <ol>
+                    <li>Conecta tu telefono Android por USB</li>
+                    <li>Habilita la <strong>Depuracion USB</strong> en las opciones de desarrollador</li>
+                    <li>Selecciona tu dispositivo en el menu desplegable de Visual Studio</li>
+                    <li>Presiona <strong>F5</strong> o el boton de <strong>Run</strong></li>
+                    <li>Espera a que la aplicacion se instale y abra</li>
+                </ol>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_18.webp" class="img-responsive">
+            </div>
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_19.webp" class="img-responsive">
+            </div>
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_20.webp" class="img-responsive">
+            </div>
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_21.webp" class="img-responsive">
+            </div>
+
+            <h3>8.2 Primera Conexion</h3>
+
+            <div class="step-highlight">
+                <h4>En tu telefono:</h4>
+                <ol>
+                    <li>Asegurate de que el ESP32 este encendido (LED azul parpadeando)</li>
+                    <li>Abre la aplicacion MotorControlApp</li>
+                    <li>Acepta los permisos de Bluetooth y ubicacion</li>
+                    <li>Presiona <strong>"Buscar Dispositivos"</strong></li>
+                    <li>Espera a que aparezca <strong>"ESP32_Motor_Control"</strong></li>
+                    <li>Selecciona el dispositivo de la lista</li>
+                    <li>Presiona <strong>"Conectar"</strong></li>
+                </ol>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_22.webp" class="img-responsive">
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_23.webp" class="img-responsive">
+            </div>
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_24.webp" class="img-responsive">
+            </div>
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_25.webp" class="img-responsive">
+            </div>
+
+            <h3>8.3 Probando los Controles</h3>
+
+            <div class="step-highlight">
+                <h4>Pruebas recomendadas:</h4>
+                <ol>
+                    <li>Escribe <strong>90</strong> en el campo de grados y presiona "Girar Motor"</li>
+                    <li>Observa que el motor gira 90° en sentido horario</li>
+                    <li>Escribe <strong>-90</strong> y presiona "Girar Motor"</li>
+                    <li>El motor debe regresar a la posicion original</li>
+                    <li>Escribe <strong>360</strong> para una vuelta completa</li>
+                    <li>Presiona <strong>"Establecer Home"</strong> para resetear a 0°</li>
+                </ol>
+            </div>
+
+            <div class="photo-placeholder large">
+                <img src="https://www.tostatronic.com/wp-content/uploads/2026/01/Motor_26.webp" class="img-responsive">
+            </div>
+
+            <div class="success-box">
+                <strong>🎉 ¡Felicidades!</strong><br>
+                Si llegaste hasta aqui y todo funciona, has completado exitosamente el proyecto.
+                Ahora tienes un sistema de control de motor inalambrico funcional.
+            </div>
+        </section>
+
+        <!-- PASO 9: Solucion de Problemas -->
+        <section id="paso9" class="tutorial-section">
+            <h2><span class="step-number">9</span>Solucion de Problemas</h2>
+
+            <p>
+                Aqui estan los problemas mas comunes que puedes encontrar y como solucionarlos.
+            </p>
+
+            <h3>El ESP32 no aparece en el escaneo</h3>
+            <div class="danger-box">
+                <strong>Problema:</strong> No ves "ESP32_Motor_Control" en la lista de dispositivos.
+            </div>
+            <div class="success-box">
+                <strong>Solucion:</strong>
+                <ul>
+                    <li>Verifica que el ESP32 este encendido y el codigo cargado</li>
+                    <li>Abre el Monitor Serial - deberias ver "BLE listo - Esperando conexion..."</li>
+                    <li>Asegurate de que el Bluetooth de tu telefono este activado</li>
+                    <li>Intenta reiniciar el ESP32 (boton EN)</li>
+                    <li>Activa y desactiva el Bluetooth del telefono</li>
+                </ul>
+            </div>
+
+            <h3>Error de conexion</h3>
+            <div class="danger-box">
+                <strong>Problema:</strong> La conexion falla o se desconecta inmediatamente.
+            </div>
+            <div class="success-box">
+                <strong>Solucion:</strong>
+                <ul>
+                    <li>Acerca el telefono al ESP32 (menos de 5 metros)</li>
+                    <li>Reinicia tanto el ESP32 como la aplicacion</li>
+                    <li>Verifica que no haya otro dispositivo conectado al ESP32</li>
+                    <li>En Android, ve a Configuracion → Apps → MotorControlApp → Permisos y verifica que todos esten concedidos</li>
+                </ul>
+            </div>
+
+            <h3>El motor no gira</h3>
+            <div class="danger-box">
+                <strong>Problema:</strong> Envias comandos pero el motor no se mueve.
+            </div>
+            <div class="success-box">
+                <strong>Solucion:</strong>
+                <ul>
+                    <li>Verifica las conexiones de los cables</li>
+                    <li>Revisa que el motor este correctamente enchufado al ULN2003</li>
+                    <li>Observa los LEDs del ULN2003 - deberian parpadear en secuencia</li>
+                    <li>Prueba con el Monitor Serial: escribe <code>MOVE:360</code></li>
+                    <li>Verifica la alimentacion - el motor necesita suficiente corriente</li>
+                </ul>
+            </div>
+
+            <h3>El motor vibra pero no gira</h3>
+            <div class="danger-box">
+                <strong>Problema:</strong> El motor hace ruido o vibra pero no gira.
+            </div>
+            <div class="success-box">
+                <strong>Solucion:</strong>
+                <ul>
+                    <li>Los cables pueden estar en el orden incorrecto</li>
+                    <li>Verifica que GPIO14→IN1, GPIO27→IN2, GPIO26→IN3, GPIO25→IN4</li>
+                    <li>Intenta intercambiar los cables de dos bobinas adyacentes</li>
+                </ul>
+            </div>
+
+            <h3>Permisos denegados en Android</h3>
+            <div class="danger-box">
+                <strong>Problema:</strong> La app muestra "Se requieren permisos..."
+            </div>
+            <div class="success-box">
+                <strong>Solucion:</strong>
+                <ul>
+                    <li>Ve a Configuracion → Apps → MotorControlApp → Permisos</li>
+                    <li>Activa: Bluetooth, Ubicacion (ambas)</li>
+                    <li>Si usas Android 12+, asegurate de dar permiso a "Dispositivos cercanos"</li>
+                    <li>Reinicia la aplicacion despues de cambiar permisos</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- RECURSOS -->
+        <section id="recursos" class="tutorial-section">
+            <h2><span class="step-number">★</span>Recursos Adicionales</h2>
+
+            <h3>Codigo Fuente Completo</h3>
+            <p>
+                Todo el codigo de este proyecto esta disponible en GitHub. Puedes clonarlo,
+                modificarlo y usarlo como base para tus propios proyectos.
+            </p>
+            <a href="https://github.com/jorgeAlvaradoBeep/ControlMotor28BYJ-48_IoT_Tostatronic.git"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-git">
+                🔗 Ver en GitHub
+                </a>
+
+                <style>
+                .btn-git{
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 10px 16px;
+                    font-size: 15px;
+                    font-weight: 800;
+                    color: #0a66ff;
+                    background: #f5f5f5;
+                    border: 2px solid #0a66ff;
+                    border-radius: 14px;
+                    text-decoration: none;
+                    transition: background .2s, color .2s, transform .15s;
+                }
+                .btn-git:hover{
+                    background: #0a66ff;
+                    color: #fff;
+                    transform: translateY(-2px);
+                }
+                </style>
+
+
+            <h3>Posibles Mejoras</h3>
+            <p>Algunas ideas para expandir este proyecto:</p>
+            <ul>
+                <li><strong>Modo de velocidad variable:</strong> Agregar un slider para controlar la velocidad del motor</li>
+                <li><strong>Presets de posicion:</strong> Guardar posiciones favoritas (0°, 90°, 180°, 270°)</li>
+                <li><strong>Historial de movimientos:</strong> Registrar los ultimos comandos enviados</li>
+                <li><strong>Control por voz:</strong> Integrar reconocimiento de voz para comandos</li>
+                <li><strong>Multiples motores:</strong> Controlar varios motores desde la misma app</li>
+            </ul>
+
+            <h3>Referencias Tecnicas</h3>
+            <ul>
+                <li><a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/bluetooth/esp_gattc.html" target="_blank">Documentacion ESP32 BLE</a></li>
+                <li><a href="https://learn.microsoft.com/en-us/dotnet/maui/" target="_blank">Documentacion .NET MAUI</a></li>
+                <li><a href="https://github.com/dotnet-bluetooth-le/dotnet-bluetooth-le" target="_blank">Plugin.BLE en GitHub</a></li>
+            </ul>
+
+            <div class="info-box">
+                <strong>💬 ¿Tienes preguntas?</strong><br>
+                Si tienes dudas sobre este tutorial o encuentras algun error,
+                no dudes en dejar un comentario o contactarme.
+            </div>
+        </section>
+
+        <!-- Creditos finales -->
+        <div class="tutorial-section" style="text-align: center; border-top: 4px solid var(--accent);">
+            <h2 style="border: none; display: block;">¡Gracias por seguir este tutorial!</h2>
+            <p>
+                Espero que este proyecto te haya sido util y que hayas aprendido algo nuevo.
+                El mundo del IoT y la electronica tiene infinitas posibilidades, y este es
+                solo el comienzo.
+            </p>
+            <p style="font-style: italic; color: var(--text-light);">
+                - Tostatronic
+            </p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Tutorial creado por <strong>Tostatronic</strong></p>
+        <p>Control Motor 28BYJ-48 con ESP32 y .NET MAUI</p>
+        <p style="margin-top: 20px; font-size: 0.9rem;">
+            Este tutorial es de uso libre. Puedes compartirlo y modificarlo
+            siempre que des credito al autor original.
+        </p>
+    </footer>
+
+    <script>
+        function copyCode(button) {
+            const codeContainer = button.closest('.code-container');
+            const codeBlock = codeContainer.querySelector('code');
+            const text = codeBlock.innerText;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.innerText;
+                button.innerText = '✓ Copiado!';
+                button.style.background = '#4CAF50';
+
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.style.background = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar:', err);
+                button.innerText = 'Error';
+                setTimeout(() => {
+                    button.innerText = '📋 Copiar Codigo';
+                }, 2000);
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
